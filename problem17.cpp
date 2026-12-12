@@ -1,0 +1,71 @@
+
+#include <iostream>
+#include <string>
+#include <cctype>
+#include <stdexcept>
+using namespace std;
+
+class UserAccount
+{
+private:
+    string password;
+
+public:
+    void setPassword(string pass)
+    {
+        bool upper = false;
+        bool lower = false;
+        bool digit = false;
+        bool special = false;
+
+        if (pass.length() < 6)
+        {
+            throw invalid_argument("Password must contain at least 6 characters");
+        }
+
+        for (char ch : pass)
+        {
+            if (isupper(ch))
+            {
+                upper = true;
+            }
+            else if (islower(ch))
+            {
+                lower = true;
+            }
+            else if (isdigit(ch))
+            {
+                digit = true;
+            }
+            else
+            {
+                special = true;
+            }
+        }
+
+        if (!upper || !lower || !digit || !special)
+        {
+            throw invalid_argument("Password must contain uppercase, lowercase, digit and special character");
+        }
+
+        password = pass;
+
+        cout << "Password is valid!" << endl;
+    }
+};
+
+int main()
+{
+    UserAccount user;
+
+    try
+    {
+        user.setPassword("Musfiq@199");
+    }
+    catch (invalid_argument &e)
+    {
+        cout << "Error: " << e.what() << endl;
+    }
+
+    return 0;
+}
